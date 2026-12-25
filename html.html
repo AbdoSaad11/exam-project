@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> LearnHub </title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <h1>🚀 LearnHub</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home" class="nav-link">Home</a></li>
+                <li><a href="#courses" class="nav-link">Courses</a></li>
+                <li><a href="#progress" class="nav-link">My Progress</a></li>
+                <li><a href="#resources" class="nav-link">Resources</a></li>
+                <li><a href="#exams" class="nav-link">Exams</a></li>
+            </ul>
+            <div class="user-section">
+                <span id="userPoints">0 points</span>
+            <!--  <button id="loginBtn">Login</button> -->
+            </div>
+        </div>
+    </nav>
+
+    
+
+    <!-- Home Page -->
+    <section id="home" class="section active">
+        <div class="hero">
+            <h2>Welcome to Your Learning Journey!</h2>
+            <p>Start your programming adventure with our interactive courses</p>
+            <button id="startLearningBtn" class="cta-button">Start Learning Now</button>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <h3>📚 Interactive Lessons</h3>
+                <p>Learn with interactive content that makes concepts easy to understand</p>
+            </div>
+            <div class="feature-card">
+                <h3>🎯 Practical Quizzes</h3>
+                <p>Test your knowledge with quizzes after each lesson</p>
+            </div>
+            <div class="feature-card">
+                <h3>🏆 Achievements</h3>
+                <p>Earn certificates and achievements throughout your journey</p>
+            </div>
+            <div class="feature-card">
+                <h3>📁 Study Resources</h3>
+                <p>Access PDFs, videos, and coding exercises</p>
+            </div>
+            <div class="feature-card">
+                <h3>📝 Comprehensive Exams</h3>
+                <p>80 MCQs and 20 essay questions per course with detailed evaluation</p>
+            </div>
+            <div class="feature-card">
+                <h3>📊 Progress Tracking</h3>
+                <p>Monitor your performance and get detailed feedback</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Courses Page -->
+    <section id="courses" class="section">
+        <h2>Available Courses</h2>
+        <div class="courses-grid" id="coursesContainer">
+            <!-- Will be filled by JavaScript -->
+        </div>
+    </section>
+
+    <!-- Lesson Page -->
+    <section id="lesson" class="section">
+        <div class="lesson-header">
+            <button id="backToCourses" class="back-btn">← Back to Courses</button>
+            <h2 id="lessonTitle">Lesson Title</h2>
+            <div class="progress-bar">
+                <div class="progress-fill" id="lessonProgress"></div>
+            </div>
+        </div>
+        
+        <div class="lesson-content">
+            <div class="content-section" id="lessonContent">
+                <!-- Lesson content -->
+            </div>
+            
+            <div class="resources-section">
+                <h3>📚 Study Resources</h3>
+                <div class="resources-grid" id="resourcesContainer">
+                    <!-- Resources will be added here -->
+                </div>
+            </div>
+            
+            <div class="interactive-section">
+                <div class="code-editor">
+                    <h3>Try Code Yourself:</h3>
+                    <textarea id="codeEditor" placeholder="Write your code here..."></textarea>
+                    <button onclick="runCode()">Run Code</button>
+                    <div id="output"></div>
+                </div>
+            </div>
+
+            <div class="quiz-section" id="quizSection">
+                <!-- Quiz questions -->
+            </div>
+
+            <button id="completeLessonBtn" class="complete-btn">Complete Lesson</button>
+        </div>
+    </section>
+
+    <!-- Progress Page -->
+    <section id="progress" class="section">
+        <h2>Your Learning Progress</h2>
+        <div class="progress-stats">
+            <div class="stat-card">
+                <h3>Completed Lessons</h3>
+                <span id="completedLessons">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Total Points</h3>
+                <span id="totalPoints">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Achievements</h3>
+                <span id="achievementsCount">0</span>
+            </div>
+            <div class="stat-card">
+                <h3>Courses Passed</h3>
+                <span id="coursesPassed">0</span>
+            </div>
+        </div>
+        
+        <div class="achievements-grid" id="achievementsContainer">
+            <!-- Achievements -->
+        </div>
+    </section>
+
+    <!-- Resources Page -->
+    <section id="resources" class="section">
+        <h2>Learning Resources</h2>
+        <div class="resources-library" id="resourcesLibrary">
+            <!-- Resources library -->
+        </div>
+    </section>
+
+    <!-- Exams Page -->
+    <section id="exams" class="section">
+        <h2>Course Exams</h2>
+        <div class="exams-container" id="examsContainer">
+            <!-- Exams will be loaded here -->
+        </div>
+    </section>
+
+    <!-- Exam Interface -->
+    <section id="exam" class="section">
+        <div class="exam-header">
+            <button id="backToExams" class="back-btn">← Back to Exams</button>
+            <h2 id="examTitle">Course Exam</h2>
+            <div class="exam-info">
+                <div class="timer" id="examTimer">Time: 60:00</div>
+                <div class="progress" id="examProgress">Progress: 0/100</div>
+            </div>
+        </div>
+        
+        <div class="exam-content">
+            <div class="exam-navigation">
+                <div class="nav-buttons" id="questionNav">
+                    <!-- Question navigation buttons -->
+                </div>
+            </div>
+            
+            <div class="questions-container">
+                <div class="mcq-section" id="mcqSection">
+                    <h3>Multiple Choice Questions (80 Questions)</h3>
+                    <div id="mcqQuestions">
+                        <!-- MCQ questions will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="essay-section" id="essaySection">
+                    <h3>Essay Questions (20 Questions)</h3>
+                    <div id="essayQuestions">
+                        <!-- Essay questions will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="exam-actions">
+                <button id="submitExam" class="cta-button">Submit Exam</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Results Page -->
+    <section id="results" class="section">
+        <div class="results-header">
+            <button id="backToCoursesFromResults" class="back-btn">← Back to Courses</button>
+            <h2>Exam Results</h2>
+        </div>
+        
+        <div class="results-content">
+            <div class="score-summary">
+                <div class="score-card">
+                    <h3>Overall Score</h3>
+                    <div class="score" id="overallScore">0%</div>
+                    <div class="status" id="examStatus">Failed</div>
+                </div>
+                <div class="score-breakdown">
+                    <div class="breakdown-item">
+                        <span>MCQ Score:</span>
+                        <span id="mcqScore">0/80</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Essay Score:</span>
+                        <span id="essayScore">0/20</span>
+                    </div>
+                    <div class="breakdown-item">
+                        <span>Total Score:</span>
+                        <span id="totalScore">0/100</span>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="detailed-results">
+                <div class="mcq-results">
+                    <h3>Multiple Choice Questions Review</h3>
+                    <div id="mcqReview">
+                        <!-- MCQ review will be loaded here -->
+                    </div>
+                </div>
+                
+                <div class="essay-results">
+                    <h3>Essay Questions Feedback</h3>
+                    <div id="essayReview">
+                        <!-- Essay review will be loaded here -->
+                    </div>
+                </div>
+            </div>
+            
+            <div class="results-actions">
+                <button id="retakeExam" class="btn-secondary">Retake Exam</button>
+                <button id="continueLearning" class="cta-button">Continue Learning</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <span class="close">&times;</span>
+            <h3>Start Your Learning Journey</h3>
+            <input type="text" id="userName" placeholder="Your Name" required>
+            <button id="saveUserBtn">Save & Start</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
